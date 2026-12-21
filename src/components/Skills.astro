@@ -25,20 +25,18 @@ const sortedSkills = skills.sort((a, b) => b.yearLearnt - a.yearLearnt);
           <pre><code>{`const skills = ${JSON.stringify(sortedSkills, undefined, 2)}`}</code></pre>
         </div>
         <div id="skills__figure-preview">
-          {
-            sortedSkills.map((skill) => (
-              <div class="skills__figure-skill">
-                <div class="skills__figure-skill__header">
-                  <Icon name={skill.iconName} />
-                  <span>{skill.friendlyName}</span>
-                </div>
-                <div class="skills__figure-skill__badges">
-                  <span class="badge">{skill.yearLearnt}</span>
-                  <span class="badge">{skill.category}</span>
-                </div>
+          {sortedSkills.map((skill) => (
+            <div class="skills__figure-skill">
+              <div class="skills__figure-skill__header">
+                <Icon name={skill.iconName} />
+                <span>{skill.friendlyName}</span>
               </div>
-            ))
-          }
+              <div class="skills__figure-skill__badges">
+                <span class="badge">{skill.yearLearnt}</span>
+                <span class="badge">{skill.category}</span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -88,7 +86,7 @@ const sortedSkills = skills.sort((a, b) => b.yearLearnt - a.yearLearnt);
 
   #skills__figure {
     border-radius: 1em;
-    border: 2px solid #1f1f1f;
+    border: 2px solid var(--color-surface);
     background-color: #0a0a0a;
     display: flex;
     aspect-ratio: 1 / 2;
@@ -119,7 +117,7 @@ const sortedSkills = skills.sort((a, b) => b.yearLearnt - a.yearLearnt);
     width: 100%;
     box-sizing: border-box;
     padding: 0.5em 1em;
-    border-bottom: 1px solid #1f1f1f;
+    border-bottom: 1px solid var(--color-surface);
   }
 
   #skills__figure-header > span {
@@ -151,7 +149,7 @@ const sortedSkills = skills.sort((a, b) => b.yearLearnt - a.yearLearnt);
 
   #skills__figure-preview {
     flex: 1;
-    border-top: 1px solid #1f1f1f;
+    border-top: 1px solid var(--color-surface);
     padding: 1em;
     display: flex;
     flex-direction: column;
@@ -164,8 +162,8 @@ const sortedSkills = skills.sort((a, b) => b.yearLearnt - a.yearLearnt);
     flex-direction: column;
     gap: 1em;
     border-radius: 1em;
-    border: 3px solid #1f1f1f;
-    background-color: #1f1f1f;
+    border: 3px solid var(--color-surface);
+    background-color: var(--color-surface);
     padding: 1.25em;
     transition:
       transform 0.25s ease-out,
@@ -174,7 +172,7 @@ const sortedSkills = skills.sort((a, b) => b.yearLearnt - a.yearLearnt);
 
   .skills__figure-skill:hover {
     transform: translateY(-5px);
-    border: 3px solid #2a2a2a;
+    border: 3px solid var(--color-surface-strong);
   }
 
   .skills__figure-skill__header {
@@ -225,7 +223,7 @@ const sortedSkills = skills.sort((a, b) => b.yearLearnt - a.yearLearnt);
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
       border-top: none;
-      border-left: 1px solid #1f1f1f;
+      border-left: 1px solid var(--color-surface);
     }
   }
 </style>
