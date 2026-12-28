@@ -44,36 +44,38 @@ const sortedSkills = skills.sort((a, b) => b.yearLearnt - a.yearLearnt);
 </section>
 
 <script>
-  const divs: Array<HTMLElement | null> = [
-    document.querySelector("#skills__figure-code") as HTMLElement | null,
-    document.querySelector("#skills__figure-preview") as HTMLElement | null,
-  ];
+  const code = document.querySelector<HTMLElement>("#skills__figure-code");
+  const preview = document.querySelector<HTMLElement>("#skills__figure-preview");
 
-  // Synchronize scrolling of the two divs using scroll ratio to account for different heights
-  let isSyncing = false;
+  if (code && preview) {
+    const panes = [code, preview];
+    const range = (pane: HTMLElement) => pane.scrollHeight - pane.clientHeight;
+    const positions = new Map<HTMLElement, number>();
+    let progress = 0;
 
-  const syncScroll = (sourceDiv: HTMLElement | null) => {
-    if (!sourceDiv || isSyncing) return;
+    function align(pane: HTMLElement) {
+      const travel = range(pane);
+      if (travel <= 0) return;
+      pane.scrollTop = progress * travel;
+      // Record the browser's rounded position, not the requested fraction.
+      positions.set(pane, pane.scrollTop);
+    }
 
-    const sourceScrollable = sourceDiv.scrollHeight - sourceDiv.clientHeight;
-    if (sourceScrollable <= 0) return;
+    const sync = (source: HTMLElement) => {
+      const travel = range(source);
+      if (travel <= 0 || positions.get(source) === source.scrollTop) return;
+      positions.set(source, source.scrollTop);
+      progress = Math.max(0, Math.min(1, source.scrollTop / travel));
+      align(source === code ? preview : code);
+    };
 
-    const ratio = sourceDiv.scrollTop / sourceScrollable;
-
-    isSyncing = true;
-    divs.forEach((otherDiv) => {
-      if (!otherDiv || otherDiv === sourceDiv) return;
-      const otherScrollable = otherDiv.scrollHeight - otherDiv.clientHeight;
-      otherDiv.scrollTop = ratio * otherScrollable;
-    });
-    requestAnimationFrame(() => {
-      isSyncing = false;
-    });
-  };
-
-  divs.forEach((div) => {
-    div?.addEventListener("scroll", () => syncScroll(div));
-  });
+    // Preserve progress across grid changes and the mobile single-pane layout.
+    const resize = new ResizeObserver(() => panes.forEach(align));
+    for (const pane of panes) {
+      pane.addEventListener("scroll", () => sync(pane), { passive: true });
+      resize.observe(pane);
+    }
+  }
 </script>
 
 <style>
@@ -131,10 +133,28 @@ const sortedSkills = skills.sort((a, b) => b.yearLearnt - a.yearLearnt);
     min-height: 0;
   }
 
+  #skills__figure-code,
+  #skills__figure-preview {
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #737373 transparent;
+  }
+
+  @supports not (scrollbar-width: thin) {
+    #skills__figure-main > div::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    #skills__figure-main > div::-webkit-scrollbar-thumb {
+      background: #737373;
+      border-radius: 6px;
+    }
+  }
+
   #skills__figure-code {
     flex: 1.5;
     padding: 1em;
-    overflow-y: scroll;
     display: none;
   }
 
@@ -154,7 +174,6 @@ const sortedSkills = skills.sort((a, b) => b.yearLearnt - a.yearLearnt);
     display: flex;
     flex-direction: column;
     gap: 1em;
-    overflow-y: scroll;
   }
 
   .skills__figure-skill {
@@ -165,13 +184,10 @@ const sortedSkills = skills.sort((a, b) => b.yearLearnt - a.yearLearnt);
     border: 3px solid var(--color-surface);
     background-color: var(--color-surface);
     padding: 1.25em;
-    transition:
-      transform 0.25s ease-out,
-      border 0.25s ease-out;
+    transition: border 0.25s ease-out;
   }
 
   .skills__figure-skill:hover {
-    transform: translateY(-5px);
     border: 3px solid var(--color-surface-strong);
   }
 

@@ -53,6 +53,11 @@ import { Icon } from "astro-icon/components";
     margin: 3rem -2em 0 -2em;
   }
 
+  .connect__grid__item:has(:focus-visible) {
+    outline: 2px solid #ffffff52;
+    outline-offset: -2px;
+  }
+
   .connect__grid__item {
     width: auto;
     overflow-x: scroll;
@@ -62,13 +67,10 @@ import { Icon } from "astro-icon/components";
     border-radius: 1em;
     border: 3px solid var(--color-surface);
     overflow: hidden;
-    transition:
-      transform 0.25s ease-out,
-      border-color 0.25s ease-out;
+    transition: border-color 0.25s ease-out;
   }
 
   .connect__grid__item:hover {
-    transform: translateY(-5px);
     border-color: var(--color-surface-strong);
   }
 

@@ -16,7 +16,6 @@ import { Image } from "astro:assets";
         height={360}
         loading={index > 1 ? "lazy" : "eager"}
         format={"webp"}
-        style={{ "--animation-order": index }}
         draggable={"false"}
       />
     ))}
@@ -53,6 +52,7 @@ import { Image } from "astro:assets";
     document.querySelector("#hero__text > h2")!;
   const missionHTML = missionElement.innerHTML;
 
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const supportsHover = window.matchMedia("(hover: hover)").matches;
   const startingEvent = supportsHover ? "mouseenter" : "click";
   const GALLERY_EDGE_ZONE = 0.15;
@@ -62,14 +62,6 @@ import { Image } from "astro:assets";
 
   let resetTimeout: NodeJS.Timeout | null = null;
   let activeImageElement: HTMLElement | null = null;
-
-  const animateImagesOnLoad = () => {
-    imageElements.forEach((imageElement) => {
-      imageElement.style.opacity = "1";
-      imageElement.style.animation = `1.25s ease-out calc(var(--animation-order) * 200ms) 1 present`;
-      imageElement.style.animationFillMode = "backwards";
-    });
-  };
 
   const updateMissionText = (htmlContent: string) => {
     missionElement.style.opacity = "0";
@@ -125,12 +117,6 @@ import { Image } from "astro:assets";
     }, FADE_DURATION);
   };
 
-  document.onreadystatechange = () => {
-    if (document.readyState === "complete") {
-      animateImagesOnLoad();
-    }
-  };
-
   if (!supportsHover) {
     const instructionElement = document.querySelector(
       "#hero__gallery-text > span:last-child",
@@ -170,12 +156,12 @@ import { Image } from "astro:assets";
     if (pointerPosition <= edgeZoneWidth) {
       galleryElement.scrollBy({
         left: -galleryBounds.width * 0.8,
-        behavior: "smooth",
+        behavior: reducedMotion.matches ? "instant" : "smooth",
       });
     } else if (pointerPosition >= galleryBounds.width - edgeZoneWidth) {
       galleryElement.scrollBy({
         left: galleryBounds.width * 0.8,
-        behavior: "smooth",
+        behavior: reducedMotion.matches ? "instant" : "smooth",
       });
     }
   });
@@ -184,16 +170,6 @@ import { Image } from "astro:assets";
 </script>
 
 <style>
-  @keyframes present {
-    0% {
-      opacity: 0;
-      transform: translateY(25px);
-    }
-    100% {
-      opacity: 1;
-    }
-  }
-
   #hero {
     display: flex;
     flex-direction: column;
@@ -242,9 +218,7 @@ import { Image } from "astro:assets";
     filter: grayscale(100%) brightness(50%);
     transition:
       filter 0.2s ease-out,
-      opacity 0.2s ease-out,
       border-radius 0.2s ease-out;
-    opacity: 0;
   }
 
   #hero__text {
@@ -259,7 +233,6 @@ import { Image } from "astro:assets";
       rgba(10, 10, 10, 1) 75%
     );
     border-radius: var(--radius);
-    animation: 0.75s ease 0s 1 present;
     background-color: #0a0a0a;
     border: 3px solid var(--color-surface);
   }

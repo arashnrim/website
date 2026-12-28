@@ -133,6 +133,11 @@ import { Image } from "astro:assets";
     gap: 1.5em;
   }
 
+  .works__work:has(:focus-visible) {
+    outline: 2px solid #ffffff52;
+    outline-offset: -2px;
+  }
+
   .works__work {
     display: flex;
     flex-direction: column;
@@ -143,7 +148,6 @@ import { Image } from "astro:assets";
     padding: 2em;
     box-sizing: border-box;
     user-select: none;
-    transition: transform 0.25s ease-out;
     position: relative;
     gap: 1em;
     overflow: hidden;
@@ -161,10 +165,6 @@ import { Image } from "astro:assets";
     display: flex;
     align-items: center;
     gap: 0.75em;
-  }
-
-  .works__work:hover {
-    transform: translateY(-5px);
   }
 
   .works__work-large {
@@ -228,8 +228,8 @@ import { Image } from "astro:assets";
     transform: rotate(-10deg) translateY(10px);
     transform-origin: top left;
     transition:
-      filter 0.3s ease-out 0.15s,
-      transform 0.3s ease-out 0.15s;
+      filter 0.3s ease-out,
+      transform 0.3s ease-out;
   }
 
   .works__work-large > .works__work-image {
@@ -250,14 +250,22 @@ import { Image } from "astro:assets";
     margin-top: 3rem;
     padding: 2em;
     border: 0.4em dashed var(--color-surface);
-    overflow: scroll;
+    overflow-x: auto;
     position: relative;
-    scrollbar-width: none;
+    scrollbar-width: thin;
+    scrollbar-color: #737373 transparent;
     background-color: #0a0a0a;
   }
 
-  #works__graveyard-container::-webkit-scrollbar {
-    display: none;
+  @supports not (scrollbar-width: thin) {
+    #works__graveyard-container::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    #works__graveyard-container::-webkit-scrollbar-thumb {
+      background: #737373;
+      border-radius: 6px;
+    }
   }
 
   #works__graveyard-text {
@@ -280,14 +288,11 @@ import { Image } from "astro:assets";
     border: 3px solid var(--color-surface);
     min-width: 17.5vw;
     border-radius: var(--radius);
-    transition:
-      transform 0.25s ease-out,
-      border-color 0.25s ease-out;
+    transition: border-color 0.25s ease-out;
     overflow-y: visible;
   }
 
   .works__graveyard-project:hover {
-    transform: translateY(-5px);
     border: 3px solid var(--color-surface-strong);
   }
 
@@ -358,12 +363,8 @@ import { Image } from "astro:assets";
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .works__work:hover,
-    .works__graveyard-project:hover {
-      transition: none;
-    }
-
-    .works__work:hover .works__work-image {
+    .works__graveyard-project,
+    .works__work-image {
       transition: none;
     }
   }
