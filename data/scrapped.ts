@@ -17,7 +17,7 @@ const scrappedProjects: Project[] = [
   {
     name: "Storm",
     description:
-      "A modern redesign of the Meterological Service Singapore's weather website.",
+      "A modern redesign of the Meteorological Service Singapore's weather website.",
   },
   {
     name: "Dissonance",
