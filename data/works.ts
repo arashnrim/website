@@ -9,20 +9,17 @@ interface Project {
   websiteLink?: string;
   tech?: Technology[];
   description: string;
-  largeTile?: boolean;
+  largeTile: boolean;
   year?: number;
   image?: any;
   backgroundColor?: string;
 }
 
-import fivePointZeroGPAStudent from "@images/works/5-0-gpa-student.jpg";
+import beacon from "@images/works/beacon.png";
 import commute from "@images/works/commute.png";
 import feducia from "@images/works/feducia.png";
-import tp from "@images/works/tp.png";
-import upgrade from "@images/works/upgrade.png";
-import beacon from "@images/works/beacon.png";
-import xtraBuddy from "@images/works/xtrabuddy.png";
 import simplyWords from "@images/works/simplywords.png";
+import tp from "@images/works/tp.png";
 
 const projects: Project[] = [
   {
@@ -41,39 +38,35 @@ const projects: Project[] = [
     year: 2025,
   },
   {
-    name: "5.0 GPA Student",
-    githubLink: "https://github.com/arashnrim/5.0-gpa-student",
+    name: "Pip",
+    websiteLink: "https://garden.arash.codes/projects/pip",
     tech: [
-      { friendlyName: "TypeScript", iconName: "simple-icons:typescript" },
-      { friendlyName: "Discord", iconName: "simple-icons:discord" },
-      { friendlyName: "OpenAI GPT", iconName: "simple-icons:openai" },
-      {
-        friendlyName: "Google Cloud Platform",
-        iconName: "simple-icons:googlecloud",
-      },
+      { friendlyName: "Hermes Agent", iconName: "selfhst:hermes-agent-light" },
+      { friendlyName: "n8n", iconName: "simple-icons:n8n" },
+      { friendlyName: "OpenAI", iconName: "simple-icons:openai" },
+      { friendlyName: "Claude", iconName: "simple-icons:claude" },
     ],
-    description:
-      "A friendly bot that lets you learn with a study buddy about anything.",
+    description: "An agentic system that helps me with tasks and work.",
     largeTile: false,
-    year: 2023,
-    image: fivePointZeroGPAStudent,
-    backgroundColor: "#CCCCCC",
+    year: 2026,
+    backgroundColor: "#B6BEC7",
   },
   {
-    name: "XtraBuddy",
-    // websiteLink:
-    //   "https://play.google.com/store/apps/details?id=sg.edu.np.mad.xtrabuddy",
+    name: "Chronos",
+    githubLink: "https://github.com/arashnrim/chronos",
     tech: [
-      { friendlyName: "Java", iconName: "devicon-plain:java" },
-      { friendlyName: "Android SDK", iconName: "simple-icons:android" },
-      { friendlyName: "Firebase", iconName: "simple-icons:firebase" },
+      {
+        friendlyName: "Google Calendar",
+        iconName: "simple-icons:googlecalendar",
+      },
+      { friendlyName: "Astro", iconName: "simple-icons:astro" },
+      { friendlyName: "React", iconName: "simple-icons:react" },
     ],
     description:
-      "An Android app that helps you find buddies to do activities with.",
+      "A shared calendar tool that displays availability info at a glance.",
     largeTile: false,
-    year: 2022,
-    image: xtraBuddy,
-    backgroundColor: "#0080FF",
+    year: 2026,
+    backgroundColor: "#EDA623",
   },
   {
     name: "Beacon",
@@ -131,29 +124,13 @@ const projects: Project[] = [
     tech: [{ friendlyName: "Go", iconName: "simple-icons:go" }],
     description:
       "A CLI tool that lets you teleport anywhere and run commands in an instant.",
-    largeTile: false,
+    largeTile: true,
     year: 2022,
     image: tp,
   },
   {
-    name: "Upgrade",
-    githubLink: "https://github.com/arashnrim/upgrade",
-    tech: [
-      { friendlyName: "Swift", iconName: "simple-icons:swift" },
-      { friendlyName: "Firebase", iconName: "simple-icons:firebase" },
-    ],
-    description:
-      "An app for students to understand their academic achievements better.",
-    largeTile: false,
-    year: 2019,
-    image: upgrade,
-    backgroundColor: "#8D53E9",
-  },
-  {
     name: "Listé",
     githubLink: "https://github.com/arashnrim/liste",
-    websiteLink:
-      "https://apps.apple.com/us/app/list%C3%A9-productive-to-do/id1486116734",
     tech: [
       { friendlyName: "Swift", iconName: "simple-icons:swift" },
       { friendlyName: "Firebase", iconName: "simple-icons:firebase" },
@@ -161,7 +138,6 @@ const projects: Project[] = [
     description: "An open-sourced to-do list app made for everyone.",
     largeTile: false,
     year: 2019,
-    // image: liste,
     backgroundColor: "#FF2600",
   },
   {
