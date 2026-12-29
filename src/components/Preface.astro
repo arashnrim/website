@@ -93,7 +93,6 @@
   prefaceErrors?.addEventListener("mouseenter", () => setPrefaceFocus(true));
   prefaceErrors?.addEventListener("mouseleave", () => setPrefaceFocus(false));
 
-  // Sprinkles around the code blocks and only when they're in view for performance
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       const animationState = entry.isIntersecting ? "running" : "paused";
