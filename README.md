@@ -2,6 +2,17 @@
 
 Welcome to [my website](https://arash.codes)'s repository! This is the fourth iteration of my personal website, and it's built with [Astro](https://astro.build). This version is a complete rewrite of the previous version, which was built with [Next.js](https://nextjs.org).
 
+<details>
+
+<summary>AI-assisted development disclaimer</summary>
+
+This repo contains contributions from agentic AI systems, mostly with code-related matters. The content of the website is entirely human-produced, with the systems mostly altering minor aspects of the page's UI. These systems' contributions to this repo include:
+
+- Extracting shared/common styles to [the shared design language repo](https://github.com/arashnrim/design); and
+- Implementing newer features from the shared design language repo, including link previews and animations.
+
+</details>
+
 ## Motivations
 
 Having a website of my own meant that I had a little space on the internet that I could call my own. I would be able to share more with prospective connections about myself all while learning by doing. Instead of relying on learning platforms to be walked through overly-simplified projects, I wanted to engage myself with a practical product — in this case, being able to share more about myself.
