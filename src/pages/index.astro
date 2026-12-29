@@ -16,83 +16,13 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 </BaseLayout>
 
 <script>
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  import { entrances, observeEntrances } from "@arashnrim/design/motion";
 
-  function observeEntrances() {
-    const stagger = 85;
-    const maxDelay = 360;
-    const nextStart = new WeakMap<Element, number>();
-    const offsets = new Map<Element, string>();
-    const active = new Set<Animation>();
-
-    function animate(
-      element: Element,
-      frames: PropertyIndexedKeyframes,
-      delay: number,
-      duration = 500,
-    ) {
-      const animation = element.animate(frames, {
-        duration,
-        delay,
-        fill: "backwards",
-        easing: "cubic-bezier(.22, .61, .36, 1)",
-      });
-      active.add(animation);
-      animation.onfinish = animation.oncancel = () => active.delete(animation);
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.intersectionRatio < 0.1) continue;
-        const element = entry.target;
-        const offset = offsets.get(element);
-        if (!offset) continue;
-        observer.unobserve(element);
-        offsets.delete(element);
-        if (document.hidden || reducedMotion.matches) continue;
-
-        // Stagger siblings across observer callbacks without queuing long delays.
-        const group = element.parentElement!;
-        const now = performance.now();
-        const wait = (nextStart.get(group) ?? now) - now;
-        const delay = Math.min(maxDelay, Math.max(0, wait));
-        nextStart.set(group, now + delay + stagger);
-
-        const frames: PropertyIndexedKeyframes = { translate: [offset, "0 0"] };
-        if (!element.matches("img")) {
-          frames.opacity = [element.matches("p") ? 0.8 : 0.58, 1];
-        }
-        animate(element, frames, delay);
-        const icon = element.querySelector(".connect__grid__item > svg");
-        if (icon) animate(icon, { scale: [0.9, 1] }, delay, 560);
-      }
-    }, { threshold: 0.1 });
-
-    function observe(selector: string, offset: string) {
-      document.querySelectorAll(selector).forEach((element) => {
-        offsets.set(element, offset);
-        observer.observe(element);
-      });
-    }
-
-    observe("#hero__gallery > img", "56px 0");
-    observe("#preface > div > p", "0 6px");
-    observe(".works__work, .skills__figure-skill", "0 14px");
-    observe(".works__graveyard-project", "16px 0");
-    observe(".connect__grid__item", "0 10px");
-
-    reducedMotion.addEventListener("change", () => {
-      observer.disconnect();
-      offsets.clear();
-      active.forEach((animation) => animation.cancel());
-    }, { once: true });
-  }
-
-  if (
-    !reducedMotion.matches &&
-    "IntersectionObserver" in window &&
-    "animate" in Element.prototype
-  ) {
-    observeEntrances();
-  }
+  observeEntrances({
+    "#hero__gallery > img": { from: "56px 0" },
+    "#preface > div > p": entrances.text,
+    ".works__work, .skills__figure-skill": entrances.card,
+    ".works__graveyard-project": entrances.row,
+    ".connect__grid__item": { from: "0 10px", opacity: 0.58, icon: "svg" },
+  });
 </script>
