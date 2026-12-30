@@ -42,6 +42,48 @@ import { Image } from "astro:assets";
 </section>
 
 <script>
+  // Kept apart from the script below so that Astro inlines it, and the photos
+  // don't wait for another download.
+  const PHOTO_STAGGER = 85;
+
+  const isOnScreen = (element: HTMLElement) => {
+    const { left, right } = element.getBoundingClientRect();
+    return right > 0 && left < window.innerWidth;
+  };
+
+  const isHidden = (element: HTMLElement) =>
+    getComputedStyle(element).opacity === "0";
+
+  // Photos wait for the one before them, so a slow download can't make them
+  // pop in halfway through the entrance or out of order.
+  const presentPhotos = async () => {
+    const photos = Array.from(
+      document.querySelectorAll<HTMLImageElement>("#hero__gallery > img"),
+    );
+    const onScreen = photos.filter(isOnScreen);
+    photos
+      .filter((photo) => !onScreen.includes(photo))
+      .forEach((photo) => (photo.style.animation = "none"));
+
+    for (const photo of onScreen) {
+      // A photo that fails to load should still show its alt text.
+      await photo.decode().catch(() => {});
+      // The CSS fallback may have shown it already.
+      if (!isHidden(photo)) continue;
+
+      photo.style.animation = "none";
+      photo.animate(
+        { opacity: [0, 1], translate: ["56px 0", "0 0"] },
+        { duration: 500, easing: "cubic-bezier(.22, .61, .36, 1)" },
+      );
+      await new Promise((resolve) => setTimeout(resolve, PHOTO_STAGGER));
+    }
+  };
+
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) presentPhotos();
+</script>
+
+<script>
   import images from "@data/images";
 
   const imageElements: NodeListOf<HTMLImageElement> = document.querySelectorAll(
@@ -219,6 +261,20 @@ import { Image } from "astro:assets";
     transition:
       filter 0.2s ease-out,
       border-radius 0.2s ease-out;
+  }
+
+  /* Hides the photos from the first paint until the script presents them. The
+     delay is a fallback: they fade in by themselves if the script never runs. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    #hero__gallery > img {
+      animation: photo-fallback 0.3s ease-out 3s backwards;
+    }
+  }
+
+  @keyframes photo-fallback {
+    from {
+      opacity: 0;
+    }
   }
 
   #hero__text {
