@@ -18,9 +18,7 @@ import { Icon } from "astro-icon/components";
         <Icon name={social.iconName} />
         <h2>{social.name}</h2>
         <span class="subtitle">
-          <a href={social.url} target="_blank" rel="noreferrer noopener">
-            {social.linkText}
-          </a>
+          <a href={social.url}>{social.linkText}</a>
         </span>
         <p>{social.description}</p>
       </div>
