@@ -3,6 +3,7 @@ interface Social {
   description: string;
   url?: string;
   linkText?: string;
+  mark?: "none";
   id?: string;
   iconName: string;
 }
@@ -13,6 +14,7 @@ const socials: Social[] = [
     description: "Make your presence known and say hi",
     url: "https://guestbook.arash.codes",
     linkText: "Guestbook",
+    mark: "none",
     id: "socials__guestbook",
     iconName: "ph:hand-waving",
   },

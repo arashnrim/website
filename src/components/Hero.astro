@@ -84,6 +84,7 @@ import { Image } from "astro:assets";
 </script>
 
 <script>
+  import { markLinks } from "@arashnrim/design/links";
   import images from "@data/images";
 
   const imageElements: NodeListOf<HTMLImageElement> = document.querySelectorAll(
@@ -134,7 +135,7 @@ import { Image } from "astro:assets";
       activeImageElement.style.filter = "grayscale(100%) brightness(50%)";
     }
 
-    updateMissionText(images[index].text);
+    updateMissionText(markLinks(images[index].text));
     imageElement.style.filter = "grayscale(0%) brightness(100%)";
     activeImageElement = imageElement;
   };

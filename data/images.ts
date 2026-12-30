@@ -16,17 +16,17 @@ const images = [
   {
     src: epoch,
     alt: "A person standing in between two other people looking to the side.",
-    text: 'That\'s me coordinating workshops at <a href="https://epoch.hackclub.com" target="_blank" rel="noopener noreferrer">Epoch</a>, Hack Club\'s 42-hour hackathon in New Delhi, India.',
+    text: 'That\'s me coordinating workshops at <a href="https://epoch.hackclub.com">Epoch</a>, Hack Club\'s 42-hour hackathon in New Delhi, India.',
   },
   {
     src: codeDay,
     alt: 'A wide shot of 50 people sitting on a stage with a screen behind them with the words "CodeDay Singapore" on it. The people are spread across three rows with the front row sitting on the stage floor.',
-    text: 'That\'s everybody at <a href="https://codeday.org/singapore" target="_blank" rel="noopener noreferrer">CodeDay Singapore</a> in 2023. I\'m in the front row, fifth from the right.',
+    text: 'That\'s everybody at <a href="https://codeday.org/singapore">CodeDay Singapore</a> in 2023. I\'m in the front row, fifth from the right.',
   },
   {
     src: wth,
     alt: "Four people facing the camera with smiles standing around a white table with three laptops on it. Two people are standing to the left of the table and two people are standing to the right of the table.",
-    text: 'That\'s a group of friends and me at <a href="https://sutdwth.com" target="_blank" rel="noopener noreferrer">Singapore University of Technology and Design\'s What The Hack hackathon</a> in 2023.',
+    text: 'That\'s a group of friends and me at <a href="https://sutdwth.com">Singapore University of Technology and Design\'s What The Hack hackathon</a> in 2023.',
   },
   {
     src: nycLeadersCourse,
@@ -41,7 +41,7 @@ const images = [
   {
     src: sis,
     alt: "Two people standing separated by a computer presenting to another person standing across them.",
-    text: 'That\'s a teammate and me presenting at the <a href="https://swiftinsg.org/sis" target="_blank" rel="noopener noreferrer">2019 Swift Innovators\' Summit</a>.',
+    text: 'That\'s a teammate and me presenting at the <a href="https://swiftinsg.org/sis">2019 Swift Innovators\' Summit</a>.',
   },
   {
     src: github,

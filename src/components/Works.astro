@@ -60,21 +60,13 @@ import { Image } from "astro:assets";
 
           <div class="works__work-links">
             {project.githubLink !== undefined && (
-              <a
-                href={project.githubLink}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href={project.githubLink} data-divider="none">
                 <Icon name="simple-icons:github" />
                 GitHub
               </a>
             )}
             {project.websiteLink !== undefined && (
-              <a
-                href={project.websiteLink}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href={project.websiteLink} data-divider="none">
                 <Icon name="ph:globe" />
                 Website
               </a>
@@ -89,10 +81,8 @@ import { Image } from "astro:assets";
     <div id="works__graveyard-text">
       <h2 class="subtitle">🪦 Parked projects</h2>
       <p>
-        Here lies <a
-          href="https://blog.arash.codes/posts/project-graveyards"
-          rel="noopener noreferrer"
-          target="_blank">the projects that could've been</a
+        Here lies <a href="https://blog.arash.codes/posts/project-graveyards"
+          >the projects that could've been</a
         >. I hope to (re)visit these ideas when the opportunity permits, but
         feel free to have a look at making at any one of these ideas in the
         meantime if you're keen.
