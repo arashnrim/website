@@ -11,7 +11,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@arashnrim/design": "github:arashnrim/design#3f5c9ce94b05ccf672f8bbbbc5d552aec378fac6",
+    "@arashnrim/design": "github:arashnrim/design#d5c18261444003708fe873b7c3e6a2407bff23ad",
     "@astrojs/vercel": "^11.0.22",
     "@iconify-json/devicon-plain": "^1.2.86",
     "@iconify-json/ph": "^1.2.2",
