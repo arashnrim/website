@@ -186,7 +186,7 @@ importers:
   .:
     dependencies:
       '@arashnrim/design':
-        specifier: github:arashnrim/design#19f8a175a7bb52aa10cb8ce284af14d3322ab103
+        specifier: github:arashnrim/design#v0.6.0
         version: https://codeload.github.com/arashnrim/design/tar.gz/19f8a175a7bb52aa10cb8ce284af14d3322ab103(astro@7.5.3(@types/node@24.8.1)(@vercel/functions@3.13.0)(esbuild@0.28.1)(yaml@2.9.1))
       '@astrojs/vercel':
         specifier: ^11.0.22
