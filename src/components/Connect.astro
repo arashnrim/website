@@ -18,7 +18,13 @@ import { Icon } from "astro-icon/components";
         <Icon name={social.iconName} />
         <h2>{social.name}</h2>
         <span class="subtitle">
-          <a href={social.url} data-mark={social.mark}>{social.linkText}</a>
+          {social.url ? (
+            <a href={social.url} data-mark={social.mark}>
+              {social.linkText}
+            </a>
+          ) : (
+            <button type="button">{social.linkText}</button>
+          )}
         </span>
         <p>{social.description}</p>
       </div>
@@ -29,7 +35,9 @@ import { Icon } from "astro-icon/components";
 <script>
   import socials from "@data/socials";
 
-  const emailSubtitle = document.querySelector("#socials__email .subtitle > a");
+  const emailSubtitle = document.querySelector(
+    "#socials__email .subtitle > button",
+  );
   emailSubtitle?.addEventListener("click", () => {
     const email = window.atob("YXJhc2hAYXJhc2guY29kZXM=");
     navigator.clipboard.writeText(email).then(() => {
@@ -108,7 +116,14 @@ import { Icon } from "astro-icon/components";
     font-style: italic;
   }
 
-  #socials__email .subtitle > a {
+  /* Looks like the links on the other cards */
+  #socials__email .subtitle > button {
+    border: 1px solid var(--color-text);
+    padding: 0 2.5px;
+    background-color: transparent;
+    font-size: inherit;
+    font-weight: 600;
+    line-height: 1.25;
     cursor: pointer;
   }
 

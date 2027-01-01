@@ -60,13 +60,21 @@ import { Image } from "astro:assets";
 
           <div class="works__work-links">
             {project.githubLink !== undefined && (
-              <a href={project.githubLink} data-divider="none">
+              <a
+                class="button button--glass"
+                href={project.githubLink}
+                data-divider="none"
+              >
                 <Icon name="simple-icons:github" />
                 GitHub
               </a>
             )}
             {project.websiteLink !== undefined && (
-              <a href={project.websiteLink} data-divider="none">
+              <a
+                class="button button--glass"
+                href={project.websiteLink}
+                data-divider="none"
+              >
                 <Icon name="ph:globe" />
                 Website
               </a>
@@ -182,28 +190,8 @@ import { Image } from "astro:assets";
   }
 
   .works__work-links > a {
-    display: flex;
-    border-radius: 0.5em;
-    align-items: center;
-    background-color: #0a0a0a88;
-    backdrop-filter: blur(0.5em);
-    padding: 0.5em 1em;
-    border: 0;
     flex: 1;
-    gap: 0.5em;
-    transition: background-color 0.2s ease;
-  }
-
-  .works__work-links > a:nth-child(2) {
-    background-color: #0a0a0a44;
-  }
-
-  .works__work-links > a:hover {
-    background-color: #0a0a0aaa;
-  }
-
-  .works__work-links > a:hover:nth-child(2) {
-    background-color: #0a0a0a66;
+    justify-content: flex-start;
   }
 
   .works__work-links > a > svg {

@@ -35,7 +35,7 @@ import { Image } from "astro:assets";
       that works for people.
     </h2>
 
-    <a id="hero__cta" href="#connect">
+    <a id="hero__cta" class="button" href="#connect">
       👋 Say hi
     </a>
   </div>
@@ -316,19 +316,10 @@ import { Image } from "astro:assets";
   }
 
   #hero__cta {
-    display: block;
+    display: flex;
     width: fit-content;
-    margin-top: 1em !important;
-    padding: 0.25em 0.75em;
+    margin-top: 1em;
     font-size: var(--subtitle);
-    background-color: transparent;
-    border: 3px solid var(--color-surface);
-    border-radius: 0.3em;
-    transition: background-color 0.2s ease-out;
-  }
-
-  #hero__cta:hover {
-    background-color: #0f0f0f;
   }
 
   @media only screen and (min-width: 960px) {
