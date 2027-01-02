@@ -1,3 +1,5 @@
+![A tilde next to my website's homepage](docs/banner.png)
+
 # website
 
 Welcome to [my website](https://arash.codes)'s repository! This is the fourth iteration of my personal website, and it's built with [Astro](https://astro.build). This version is a complete rewrite of the previous version, which was built with [Next.js](https://nextjs.org).
